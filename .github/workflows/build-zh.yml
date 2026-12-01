@@ -66,12 +66,15 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           TAG="${BASE_VERSION}-zh.${GITHUB_RUN_NUMBER}"
+          cat > notes.md <<EOF
+          基于上游 aShell ${BASE_VERSION}（sunilpaulmathew/ashell）的简体中文化构建。
+
+          - 界面与命令示例说明全量简体中文
+          - 使用本仓库自己的签名密钥，可直接覆盖安装本站历史版本
+          - 与官方版本签名不同，首次安装请先卸载官方版
+
+          构建号：${GITHUB_RUN_NUMBER}｜提交：${GITHUB_SHA}
+          EOF
           gh release create "$TAG" out/*.apk \
             --title "aShell 汉化版 ${BASE_VERSION}（zh.${GITHUB_RUN_NUMBER}）" \
-            --notes "基于上游 aShell ${BASE_VERSION}（sunilpaulmathew/ashell）的简体中文化构建。
-
-- 界面与命令示例说明全量简体中文
-- 使用本仓库自己的签名密钥，可直接覆盖安装本站历史版本
-- 与官方版本签名不同，首次安装请先卸载官方版
-
-构建号：${GITHUB_RUN_NUMBER}｜提交：${GITHUB_SHA}"
+            --notes-file notes.md
