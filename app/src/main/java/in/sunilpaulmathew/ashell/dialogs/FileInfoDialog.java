@@ -90,71 +90,71 @@ public class FileInfoDialog extends BottomSheetDialog {
     private static String getFileExtDescription(String ext, Context context) {
         switch (ext) {
             case "apk":
-                return "Android Package Kit, the file format for installing apps on Android devices" + " (." + ext + ")";
+                return context.getString(R.string.ft_apk, ext);
             case "abb":
-                return "Android App Bundle, the newer format for distributing apps on Google Play, taking over from APK" + " (." + ext + ")";
+                return context.getString(R.string.ft_abb, ext);
             case "xapk":
             case "apkm":
             case "apks":
-                return "A packaged Android app format that includes an APK and additional data like OBB files, used for installing larger or more complex apps" + " (." + ext + ")";
+                return context.getString(R.string.ft_xapk, ext);
             case "jpg":
             case "jpeg":
-                return "Joint Photographic Experts Group, a common format for digital photos" + " (." + ext + ")";
+                return context.getString(R.string.ft_jpg, ext);
             case "png":
-                return "Portable Network Graphics, a lossless image format good for logos and text" + " (." + ext + ")";
+                return context.getString(R.string.ft_png, ext);
             case "gif":
-                return "Graphics Interchange Format, used for animated images and simple animations" + " (." + ext + ")";
+                return context.getString(R.string.ft_gif, ext);
             case "bmp":
-                return "Bitmap, a simple raster image format, often associated with Windows" + " (." + ext + ")";
+                return context.getString(R.string.ft_bmp, ext);
             case "webp":
-                return "Google's modern image format, offering good compression and quality" + " (." + ext + ")";
+                return context.getString(R.string.ft_webp, ext);
             case "svg":
-                return "Scalable Vector Graphics, a format for vector images that can be scaled without losing quality" + " (." + ext + ")";
+                return context.getString(R.string.ft_svg, ext);
             case "heic":
             case "heif":
-                return "High Efficiency Image File Format, a newer, more efficient format for images" + " (." + ext + ")";
+                return context.getString(R.string.ft_heic, ext);
             case "mp4":
-                return "Moving Picture Experts Group 4, a widely supported format for video" + " (." + ext + ")";
+                return context.getString(R.string.ft_mp4, ext);
             case "avi":
-                return "Audio Video Interleave, a legacy video format" + " (." + ext + ")";
+                return context.getString(R.string.ft_avi, ext);
             case "mov":
-                return "QuickTime Movie, another video format, often associated with Apple products" + " (." + ext + ")";
+                return context.getString(R.string.ft_mov, ext);
             case "mp3":
-                return "Moving Picture Experts Group Audio Layer 3, a compressed audio format" + " (." + ext + ")";
+                return context.getString(R.string.ft_mp3, ext);
             case "wav":
-                return "Waveform Audio File Format, an uncompressed audio format, often used for high-quality audio" + " (." + ext + ")";
+                return context.getString(R.string.ft_wav, ext);
             case "pdf":
-                return "Portable Document Format, a standard format for documents that maintain formatting across different platforms" + " (." + ext + ")";
+                return context.getString(R.string.ft_pdf, ext);
             case "doc":
             case "docx":
-                return "Microsoft Word document formats" + " (." + ext + ")";
+                return context.getString(R.string.ft_doc, ext);
             case "jks":
-                return "Java KeyStore used to store cryptographic keys and certificates for signing Android apps or securing Java applications" + " (." + ext + ")";
+                return context.getString(R.string.ft_jks, ext);
             case "P12":
-                return "PKCS #12 keystore, a binary format for storing a private key and its associated certificate chain, commonly used for secure authentication and code signing." + " (." + ext + ")";
+                return context.getString(R.string.ft_p12, ext);
             case "txt":
-                return "The universal standard for unformatted text. It contains raw letters and numbers with no fonts, bolding, or styling." + " (." + ext + ")";
+                return context.getString(R.string.ft_txt, ext);
             case "log":
-                return "A plain text file used by apps and operating systems to automatically record events, background activities, errors, or timestamps (like a diary for software)." + " (." + ext + ")";
+                return context.getString(R.string.ft_log, ext);
             case "conf":
             case "cfg":
-                return "Short for configuration. These files store settings and parameters for applications, web servers, or systems, often written in plain text keys and values." + " (." + ext + ")";
+                return context.getString(R.string.ft_conf, ext);
             case "ini":
-                return "A simple configuration file structure popularized by Windows. It organizes settings into clear sections using brackets, like [Settings]." + " (." + ext + ")";
+                return context.getString(R.string.ft_ini, ext);
             case "prop":
-                return "Highly common in Java and Android (e.g., build.prop). It stores configurations in straight-forward key=value pairs." + " (." + ext + ")";
+                return context.getString(R.string.ft_prop, ext);
             case "csv":
-                return "A text file that stores tabular data (like a spreadsheet or database table). Each line is a row, and each piece of data is separated by a comma." + " (." + ext + ")";
+                return context.getString(R.string.ft_csv, ext);
             case "json":
-                return "A lightweight, human-readable format used extensively to send data back and forth between apps and web servers using structured curly braces {} and brackets []." + " (." + ext + ")";
+                return context.getString(R.string.ft_json, ext);
             case "xml":
-                return "A data format that uses custom tags (similar to HTML, like <user>...</user>) to structure and describe data, commonly used in enterprise systems and Android layouts." + " (." + ext + ")";
+                return context.getString(R.string.ft_xml, ext);
             case "sh":
-                return "A text file containing a sequence of commands for Linux, Unix, or macOS terminals to execute automatically." + " (." + ext + ")";
+                return context.getString(R.string.ft_sh, ext);
             case "bat":
-                return "The Windows equivalent of a shell script. It contains a series of commands executed by the Windows Command Prompt (cmd.exe)." + " (." + ext + ")";
+                return context.getString(R.string.ft_bat, ext);
             case "md":
-                return "A lightweight plain-text file that uses simple symbols to add formatting (like using  for bold, # for headings, or * for bullet points). It is the universal standard for documentation like README files." + " (." + ext + ")";
+                return context.getString(R.string.ft_md, ext);
             default:
                 return context.getString(R.string.file_type_unknown) + " (" + ext + ")";
         }

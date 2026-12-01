@@ -198,7 +198,7 @@ public class aShellFragment extends BaseFragment {
                                     mRecyclerViewCommands.setVisibility(VISIBLE);
                                 }
                             } else {
-                                CommandsAdapter mCommandsAdapter = new CommandsAdapter(Commands.getCommand(s.toString()), command -> {
+                                CommandsAdapter mCommandsAdapter = new CommandsAdapter(Commands.getCommand(s.toString(), requireContext()), command -> {
                                     if (command.contains(" <")) {
                                         mCommand.setText(command.split("<")[0]);
                                     } else {
@@ -494,7 +494,7 @@ public class aShellFragment extends BaseFragment {
             return Collections.emptyList();
         }
 
-        List<CommandEntry> commandsDB = Commands.commandList();
+        List<CommandEntry> commandsDB = Commands.commandList(requireContext());
 
         List<CommandEntry> cleanDb = new ArrayList<>();
         for (CommandEntry entry : commandsDB) {

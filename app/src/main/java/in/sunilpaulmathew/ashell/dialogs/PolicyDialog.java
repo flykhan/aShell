@@ -34,7 +34,7 @@ public class PolicyDialog extends BottomSheetDialog {
         version.setText(context.getString(R.string.app_version, BuildConfig.VERSION_NAME));
         recyclerView.setItemAnimator(null);
         recyclerView.setLayoutManager(new GridLayoutManager(context, Settings.getSpanCount(context.getResources().getConfiguration())));
-        recyclerView.setAdapter(new PolicyAdapter(Settings.getPolicyData()));
+        recyclerView.setAdapter(new PolicyAdapter(Settings.getPolicyData(getContext())));
 
         cancel.setOnClickListener(v -> dismiss());
 

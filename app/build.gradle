@@ -28,8 +28,11 @@ android {
         applicationId "in.sunilpaulmathew.ashell"
         minSdk 24
         targetSdk 37
-        versionCode 32
-        versionName "v0.32"
+        // zh fork: CI 覆盖为 20000 + run number，保证 Obtainium 能识别更新
+        def zhRun = System.getenv("ZH_RUN_NUMBER")
+        def baseVersion = "v0.32"
+        versionCode zhRun ? (20000 + zhRun.toInteger()) : 32
+        versionName zhRun ? baseVersion + "-zh." + zhRun : baseVersion
     }
 
     buildTypes {

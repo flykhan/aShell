@@ -36,7 +36,7 @@ public abstract class ExamplesDialog extends BottomSheetDialog {
 
         mRecyclerView.setItemAnimator(null);
         mRecyclerView.setLayoutManager(new GridLayoutManager(context, Settings.getSpanCount(context.getResources().getConfiguration())));
-        mRecyclerView.setAdapter(new ExamplesAdapter(Commands.getCommand(""), command -> {
+        mRecyclerView.setAdapter(new ExamplesAdapter(Commands.getCommand("", getContext()), command -> {
             if (command != null) {
                 onCommandSelected(command);
                 dismiss();
@@ -56,7 +56,7 @@ public abstract class ExamplesDialog extends BottomSheetDialog {
 
             @Override
             public void afterTextChanged(Editable s) {
-                mRecyclerView.setAdapter(new ExamplesAdapter(Commands.getCommand(s.toString().trim()), command -> {
+                mRecyclerView.setAdapter(new ExamplesAdapter(Commands.getCommand(s.toString().trim(), getContext()), command -> {
                     if (command != null) {
                         onCommandSelected(command);
                         dismiss();
